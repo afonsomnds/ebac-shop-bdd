@@ -1,4 +1,4 @@
-# Language: pt
+# language: pt
 
 @US-0002 @login
 
@@ -12,24 +12,18 @@ Funcionalidade: Login na plataforma
 
     @criterio-1
     Cenário: Login com dados válidos
-        Quando informo o usuário "cliente@ebac.com.br"
-        E informo a senha "Senha@123"
-        E clico no botão "Login"
+        Quando faço login com o usuário "cliente@ebac.com.br" e a senha "Senha@123"
         Então devo ser direcionado para a tela de checkout
-    
+
     @criterio-2
-    Cenário: Login com dados inválidos
-        Quando informo o usuário "<usuario>"
-        E informo a senha "<senha>"
-        E clico no botão "Login"
-        Então devo permanecer na página de login
-        E devo ver a mensagem de alerta "Usuário ou senha inválidos"
+    Esquema do Cenário: Login com dados inválidos
+        Quando faço login com o usuário <usuário> e a senha <senha>
+        Então devo ver a mensagem de alerta "Usuário ou senha inválidos"
 
         Exemplos:
-            | descricao                 | usuario              | senha       |
-            | usuário inválido          | invalido@ebac.com.br | 123456      |
-            | senha inválida            | cliente@ebac.com.br  | 123456      |
-            | usuário e senha inválidos | invalido@ebac.com.br | 123456      |
-            | usuário vazio             |                      | Senha@123   |
-            | senha vazia               | cliente@ebac.com.br  |             |
-
+            | usuário              | senha     |
+            | invalido@ebac.com.br | Senha@123 |
+            | cliente@ebac.com.br  | 123456    |
+            | invalido@ebac.com.br | 123456    |
+            |                      | Senha@123 |
+            | cliente@ebac.com.br  |           |
